@@ -16,6 +16,12 @@
 
 ---
 
+## 📲 Instalar en Android
+
+Descarga el `.apk` de la última versión en [Releases](../../releases/latest), ábrelo en el teléfono y permite instalar desde esa fuente. Es gratuita y de uso libre (MIT).
+
+Para publicar una versión nueva, sube `version` en `package.json` y haz push a `main`.
+
 ## 📖 ¿Qué es ShirLyrics?
 
 **ShirLyrics** (del hebreo *shir* · שיר, «canción») es una **aplicación web progresiva** para crear, sincronizar y exportar letras de canciones bilingües —especialmente **hebreo ⇄ español**— con pronunciación latinizada, fondos personalizados y exportación a **video MP4** en múltiples formatos.

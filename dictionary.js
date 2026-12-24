@@ -1,6 +1,7 @@
 /* ShirLyrics · Diccionario maestro
    Formato: hebreo|pronunciación (una por línea; # = comentario).
-   Cada palabra debe aparecer una sola vez. */
+   Cada palabra debe aparecer una sola vez.
+   Varias lecturas: hebreo|principal|otra|otra */
 window.SHIRLYRICS_RAW = `
 # ============ A. LUZ · DÍA · TIEMPO ============
 שלום|shalom
@@ -38,7 +39,7 @@ window.SHIRLYRICS_RAW = `
 שנות|shnot
 זמן|zman
 זמנים|zmanim
-בזמן|bazman
+בזמן|bazman|bezman
 הזמן|hazman
 זמני|zmani
 לזמן|lizman
@@ -75,7 +76,7 @@ window.SHIRLYRICS_RAW = `
 שבתות|shabatot
 בשבת|bashabat
 השבת|hashabat
-שבתי|shabati
+שבתי|shabati|shavti
 
 # ============ B. CASA · FAMILIA · CUERPO (original) ============
 בית|bait
@@ -100,7 +101,7 @@ window.SHIRLYRICS_RAW = `
 אביך|avija
 האב|haav
 לאב|laav
-אם|em
+אם|em|im
 אמהות|imahot
 אמי|imi
 אמך|imej
@@ -111,7 +112,7 @@ window.SHIRLYRICS_RAW = `
 בני|beni
 בנך|binja
 הבן|haben
-לבן|leben
+לבן|leben|lavan
 בת|bat
 בנות|banot
 בתי|biti
@@ -138,7 +139,7 @@ window.SHIRLYRICS_RAW = `
 עין|ain
 עיניים|einaim
 עיני|einai
-עיניך|eineja
+עיניך|eineja|einerja
 העין|haain
 בעין|beain
 לב|lev
@@ -251,7 +252,7 @@ window.SHIRLYRICS_RAW = `
 שומע|shomea
 תשמע|tishma
 נשמע|nishma
-אמן|amen
+אמן|amen|oman
 אמונה|emuna
 אמונות|emunot
 אמונתי|emunati
@@ -298,7 +299,7 @@ window.SHIRLYRICS_RAW = `
 לחיות|lijyot
 
 # ============ D. MOVIMIENTO · IR · VENIR · VER ============
-ללכת|lalejet
+ללכת|lalejet|lalajet
 הולך|holej
 הולכת|holejet
 הלכתי|halajti
@@ -335,19 +336,19 @@ window.SHIRLYRICS_RAW = `
 תקום|takum
 קום|kum
 לראות|lirót
-רואה|roe
+רואה|roe|roa
 ראיתי|raiti
 תראה|tire
 ראה|raa
 לדבר|ledaber
-מדבר|medaber
+מדבר|medaber|midbar
 מדברת|medaberet
 דיברתי|dibarti
 תדבר|tedaber
 דבר|daber
 לשיר|lashir
-שר|shar
-שרה|shara
+שר|shar|sar
+שרה|shara|sara
 שרתי|sharti
 תשיר|tashir
 שיר|shir
@@ -398,7 +399,7 @@ window.SHIRLYRICS_RAW = `
 נתתי|natati
 תתן|titen
 נתן|natan
-לקחת|lakajat
+לקחת|lakajat|lakajta
 לוקח|lokeaj
 לוקחת|lokajat
 לקחתי|lakajti
@@ -489,7 +490,7 @@ window.SHIRLYRICS_RAW = `
 עצובתי|atzuvti
 בעצב|beetzev
 לבכות|livkot
-בוכה|boje
+בוכה|boje|boja
 בכיתי|bajiti
 תבכה|tivke
 בכי|beji
@@ -523,12 +524,12 @@ window.SHIRLYRICS_RAW = `
 שנאתי|saneti
 תשנא|tisna
 שנאה|sina
-תקווה|tikva
+תקווה|tikva|tikve
 תקוות|tikvot
 תקוותי|tikvati
 התקווה|hatikva
 בתקווה|betikva
-מקווה|mekave
+מקווה|mekave|mekava
 ייאוש|yeush
 מיואש|meyuash
 מיואשת|meyueshet
@@ -564,7 +565,7 @@ window.SHIRLYRICS_RAW = `
 שוכחת|shojajat
 שכחתי|shajajti
 תשכח|tishkaj
-שכחה|shija
+שכחה|shija|shikja
 לשאול|lishol
 שואל|shoel
 שואלת|shoelet
@@ -572,12 +573,12 @@ window.SHIRLYRICS_RAW = `
 תשאל|tishal
 שאלה|sheela
 לענות|laanot
-עונה|one
+עונה|one|ona
 עניתי|aniti
 תענה|taane
 תשובה|teshuva
 לספר|lesaper
-מספר|mesaper
+מספר|mesaper|mispar
 מספרת|mesaperet
 סיפרתי|siparti
 תספר|tesaper
@@ -597,22 +598,22 @@ window.SHIRLYRICS_RAW = `
 
 # ============ H. CAMBIAR · ESPERAR · PEDIR ============
 להשתנות|lehishtanot
-משתנה|mishtane
+משתנה|mishtane|mishtana
 השתניתי|hishtaniti
 תשתנה|tishtane
 שינוי|shinui
 לחכות|lejakot
-מחכה|mejake
+מחכה|mejake|mejaka
 חיכיתי|jikiti
 תחכה|tejake
-המתנה|hamtana
+המתנה|hamtana|hamatana
 לקוות|lekavot
 קיוויתי|kiviti
 לבקש|levakesh
 מבקש|mevakesh
 מבקשת|mevakeshet
 ביקשתי|bikashti
-תבקש|tebakesh
+תבקש|tebakesh|tevakesh
 בקשה|bakasha
 לעזור|laazor
 עוזר|ozer
@@ -669,7 +670,7 @@ window.SHIRLYRICS_RAW = `
 שביעי|shvii
 שביעית|shviit
 השביעי|hashvii
-שמונה|shmona
+שמונה|shmona|shmone
 שמיני|shmini
 שמינית|shminit
 השמיני|hashmini
@@ -788,7 +789,7 @@ window.SHIRLYRICS_RAW = `
 סגולים|sgulím
 הסגול|hasagol
 בסגול|besagol
-חום|jum
+חום|jum|jom
 חומה|juma
 חומים|jumím
 החום|hajum
@@ -852,7 +853,7 @@ window.SHIRLYRICS_RAW = `
 החדש|hajadash
 ישן|yashan
 ישנה|yeshana
-ישנים|yeshaním
+ישנים|yeshaním|yeshenim
 הישן|hayashan
 בישן|beyashan
 חזק|jazak
@@ -865,7 +866,7 @@ window.SHIRLYRICS_RAW = `
 חלשים|jalashím
 החלש|hajalash
 בחלש|bejalash
-יפה|yafe
+יפה|yafe|yafa
 יפים|yafím
 היפה|hayafe
 ביפה|beyafe
@@ -889,7 +890,7 @@ window.SHIRLYRICS_RAW = `
 ביצים|beitzím
 ביצתי|beitzatí
 הביצה|habeitza
-בביצה|bebeitza
+בביצה|bebeitza|bebeiza
 דג|dag
 דגים|dagím
 דגי|dagei
@@ -1006,7 +1007,7 @@ window.SHIRLYRICS_RAW = `
 לומד|lomed
 לומדת|lomedet
 למדתי|lamadti
-תלמד|tilmad
+תלמד|tilmad|telamed
 לימוד|limud
 לצחוק|litzjok
 צוחק|tzojek
@@ -1081,8 +1082,8 @@ window.SHIRLYRICS_RAW = `
 חברי|javerí
 החבר|hajaver
 לחבר|lejaver
-חברה|javera
-חברות|javerot
+חברה|javera|jevra
+חברות|javerot|jevrot
 חברתי|javertí
 החברה|hajavera
 לחברה|lejavera
@@ -1092,7 +1093,7 @@ window.SHIRLYRICS_RAW = `
 הילד|hayeled
 לילד|leyeled
 ילדה|yalda
-ילדות|yaldot
+ילדות|yaldot|yeladot|yaldut
 ילדתי|yaldatí
 הילדה|hayalda
 לילדה|leyalda
@@ -1112,7 +1113,7 @@ window.SHIRLYRICS_RAW = `
 התינוק|hatinok
 לתינוק|letinok
 זקן|zaken
-זקנה|zkena
+זקנה|zkena|zikna
 זקנים|zkením
 הזקן|hazaken
 לזקן|lezaken
@@ -1481,8 +1482,8 @@ window.SHIRLYRICS_RAW = `
 חולצתי|jultzatí
 החולצה|hajultza
 בחולצה|bejultza
-מכנס|mijnas
-מכנסיים|mijnasaim
+מכנס|mijnas|mij nas
+מכנסיים|mijnasaim|mij nasaim
 מכנסי|mijnasai
 המכנס|hamijnas
 שמלה|simla
@@ -1496,7 +1497,7 @@ window.SHIRLYRICS_RAW = `
 הנעל|hanaal
 בנעל|benaal
 כובע|kova
-כובעים|kovaím
+כובעים|kovaím|kova im
 כובעי|kovai
 הכובע|hakova
 בכובע|bekova
@@ -1540,7 +1541,7 @@ window.SHIRLYRICS_RAW = `
 הטלפון|hatelefon
 בטלפון|betelefon
 מחשב|majshev
-מחשבים|majshevím
+מחשבים|majshevím|majshev im
 מחשבי|majsheví
 המחשב|hamajshev
 במחשב|bemajshev
@@ -1604,7 +1605,7 @@ window.SHIRLYRICS_RAW = `
 גגי|gagai
 הגג|hagag
 בגג|begag
-רצפה|ritza
+רצפה|ritza|ritzpa
 רצפות|ritzpot
 רצפתי|ritzpatí
 הרצפה|haritza
@@ -1812,7 +1813,7 @@ window.SHIRLYRICS_RAW = `
 חטאך|jataja
 חלביים|jalavim
 וכמה|vekama
-קשה|kashe
+קשה|kashe|kasha
 שכולם|shekulam
 עצובים|atzuvim
 לצרוח|litzroaj
@@ -1888,7 +1889,7 @@ window.SHIRLYRICS_RAW = `
 החומות|hajomot
 מותר|mutar
 אסור|asur
-ספק|safek
+ספק|safek|sap ak
 ברור|barur
 שלם|shalem
 שבור|shavur
@@ -2099,7 +2100,7 @@ window.SHIRLYRICS_RAW = `
 מדינה|medina
 מדינות|medinot
 יבשת|yabeshet
-יבשות|yabashot
+יבשות|yabashot|yeveshot
 יקום|yakum
 גלקסיה|galaksia
 גלקסיות|galaksiyot
@@ -2354,15 +2355,15 @@ window.SHIRLYRICS_RAW = `
 אנ'שוכחת|anshojajat
 אנ'שומע|anshomea
 אנ'שומעת|anshomeat
-אנ'רואה|anroe
+אנ'רואה|anroe|anroa
 אנ'מרגיש|anmargish
 אנ'מרגישה|anmargisha
 אנ'חושב|anjoshev
 אנ'חושבת|anjoshevet
 אנ'מאמין|anmaamin
 אנ'מאמינה|anmaamina
-אנ'מקווה|anmekave
-אנ'מחכה|anmejake
+אנ'מקווה|anmekave|anmekava
+אנ'מחכה|anmejake|anmejaka
 אנ'מחפש|anmejapes
 אנ'מחפשת|anmejapeset
 אנ'מתגעגע|anmitgaaguea
@@ -2371,7 +2372,7 @@ window.SHIRLYRICS_RAW = `
 אנ'אוהבת|anohavet
 אנ'שונא|ansone
 אנ'שונאת|ansonet
-אנ'בוכה|anboje
+אנ'בוכה|anboje|anboja
 אנ'צוחק|antzajek
 אנ'צוחקת|antzajeket
 אנ'שר|anshar
@@ -2445,21 +2446,21 @@ window.SHIRLYRICS_RAW = `
 ל'אן|lean
 ל'פה|lepo
 ל'שם|lesham
-ל'ך|leja
+ל'ך|leja|laj
 ל'י|li
 ל'ו|lo
 ל'ה|la
 ל'נו|lanu
 ל'כם|lajem
 ל'הם|lahem
-ב'ך|beja
+ב'ך|beja|baj
 ב'י|bi
 ב'ו|bo
 ב'ה|ba
 ב'נו|banu
 ב'כם|bajem
 ב'הם|bahem
-מ'ך|mija
+מ'ך|mija|mej
 מ'ני|mimeni
 מ'מו|mimeno
 מ'מה|mime na
@@ -2635,7 +2636,7 @@ window.SHIRLYRICS_RAW = `
 מתוקות|metukot
 יפהשלי|yafeshli
 כפרה|kapara
-כפרהעליך|kaparaaleja
+כפרהעליך|kaparaaleja|kaparaalaij
 נשמהשלי|neshamashli
 לבשלי|levshli
 אהוב|ahuv
@@ -2682,9 +2683,9 @@ window.SHIRLYRICS_RAW = `
 פצצה|ptzatza
 פצצות|ptzatzot
 למות|lamut
-חולהעליך|jolealeja
-מתעליך|metalaij
-שרוףעליך|sarufaleja
+חולהעליך|jolealeja|jolealaij
+מתעליך|metalaij|metaleja
+שרוףעליך|sarufaleja|sarufalaij
 מכור|majur
 מכורה|mejura
 מכורים|mejurim
@@ -2699,7 +2700,7 @@ window.SHIRLYRICS_RAW = `
 עייף|ayef
 עייפה|ayefa
 עייפים|ayefim
-עייפות|ayefot
+עייפות|ayefot|ayefut
 לאנורמלי|lenormali
 לאנורמלית|lenormalit
 מטורףעליך|metorafaleja
@@ -2803,7 +2804,7 @@ window.SHIRLYRICS_RAW = `
 תישארי|tishari
 תישארו|tisharu
 תישאר איתי|tishariti
-אל תלך|alt elej
+אל תלך|alt elej|altelej
 אל תלכי|altelji
 אל תבכה|altivke
 אל תבכי|altivki
@@ -2822,57 +2823,57 @@ window.SHIRLYRICS_RAW = `
 אל תשקר|altishaker
 אל תשקרי|altishakri
 אני פה|anipo
-אני איתך|aniitja
+אני איתך|aniitja|aniitaj
 אני איתכם|aniitjem
 אני לבד|anilevad
-אני שלך|anishelja
+אני שלך|anishelja|anishelaj
 אתה שלי|atashli
 את שלי|atshli
-שלך|shelja
+שלך|shelja|shelaj
 שלי|shli
 שלו|shelo
 שלה|shela
 שלנו|shelanu
 שלכם|shelajem
 שלהם|shelahem
-איתך|itja
+איתך|itja|itaj
 איתי|iti
 איתו|ito
 איתה|ita
 איתנו|itanu
 איתכם|itjem
 איתם|itam
-אצלך|etzlja
+אצלך|etzlja|etzlaj
 אצלי|etzli
 אצלו|etzlo
 אצלה|etzla
 אצלנו|etzlenu
 אצלכם|etzlajem
 אצלם|etzlam
-בלעדייך|biladaij
+בלעדייך|biladaij|biladaija
 בלעדיי|biladai
 בלעדיו|biladav
 בלעדיה|biladea
 בלעדינו|biladenu
 בלעדיכם|biladejem
 בלעדיהם|biladehem
-לידך|leyadja
+לידך|leyadja|leyadaj
 לידי|leyadi
 לידו|leyado
-לידה|leyada
+לידה|leyada|leida
 לידנו|leyadenu
-מאחורייך|meajoraij
+מאחורייך|meajoraij|meajoraija
 מאחוריי|meajorai
-לפנייך|lifneij
+לפנייך|lifneij|lifneija
 לפניי|lifnai
-אחרייך|ajaraij
+אחרייך|ajaraij|ajaraija
 אחריי|ajarai
-בתוכך|betojja
+בתוכך|betojja|betojaj
 בתוכי|betoji
 בתוכו|betojo
 בתוכה|betoja
 בתוכנו|betojenu
-מחוץ לך|mijutzlja
+מחוץ לך|mijutzlja|mijutzlaj
 מחוץ לי|mijutzli
 
 ל'חיות|lijyot
@@ -2989,8 +2990,8 @@ window.SHIRLYRICS_RAW = `
 מה'קרה|makara
 מה'קורה|makore
 מה'עניינים|maanyanim
-מה'שלומך|mashlomja
-מה'איתך|maitja
+מה'שלומך|mashlomja|mashlomaj
+מה'איתך|maitja|maitaj
 מה'איתי|maiti
 מה'זה|maze
 מה'זאת|mazot
@@ -3020,7 +3021,7 @@ window.SHIRLYRICS_RAW = `
 איפה'הוא|eifohu
 איפה'היא|eifohi
 איפה'אני|eifoani
-איפה'היית|eifohayit
+איפה'היית|eifohayit|eifohayta
 מתי'תחזור|mataitajzor
 מתי'תחזרי|mataitajzri
 מתי'תבוא|mataitavo
@@ -3042,14 +3043,14 @@ window.SHIRLYRICS_RAW = `
 לא'זוכרת|lozojeret
 לא'שומע|loshomea
 לא'שומעת|loshomeat
-לא'רואה|loroe
+לא'רואה|loroe|loroa
 לא'מבין|lomevin
 לא'מבינה|lomevina
 לא'מאמין|lomaamin
 לא'מאמינה|lomaamina
 לא'יכול|loyajol
 לא'יכולה|loyejola
-לא'רוצה|lorotze
+לא'רוצה|lorotze|lorotza
 לא'צריך|lotzarij
 לא'צריכה|lotzrija
 לא'חייב|lojayav
@@ -3067,7 +3068,7 @@ window.SHIRLYRICS_RAW = `
 לא'קרוב|lokarov
 לא'לבד|lolevad
 לא'שלי|loshli
-לא'שלך|loshelja
+לא'שלך|loshelja|loshelaj
 לא'שלנו|loshelanu
 לא'עכשיו|loajshav
 לא'היום|lohayom
@@ -3119,8 +3120,8 @@ window.SHIRLYRICS_RAW = `
 יש'מי|yeshmi
 יש'לאן|yeshlean
 יש'איך|yesheij
-יש'לי'אותך|yeshliotja
-יש'לך'אותי|yeshljaoti
+יש'לי'אותך|yeshliotja|yeshliotaj
+יש'לך'אותי|yeshljaoti|yeshljaoti‎
 
 ממשלה|memshala
 ממשלות|memshalot
@@ -3167,7 +3168,7 @@ window.SHIRLYRICS_RAW = `
 עד|ed
 עדה|eda
 עדים|edim
-עדות|eduyot
+עדות|eduyot|edut
 ראיה|reaya
 ראיות|reayot
 הוכחה|hojaja
@@ -3421,7 +3422,7 @@ window.SHIRLYRICS_RAW = `
 בתי חולים|bateijolim
 מרפאה|mirpaa
 מרפאות|mirpaot
-חולה|jole
+חולה|jole|jola
 חולים|jolim
 מחלה|majala
 מחלות|majalot
@@ -3736,7 +3737,7 @@ window.SHIRLYRICS_RAW = `
 בהירה|behira
 בהירים|behirim
 בהירות|behirot
-כהה|kehe
+כהה|kehe|keha
 כהים|kehim
 כהות|kehot
 צבעוני|tzivoni

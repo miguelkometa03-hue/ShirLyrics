@@ -1,0 +1,73 @@
+name: APK y release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Preparar proyecto Android
+        run: |
+          npm ci
+          npm run build
+          npx cap add android
+          npx cap sync android
+
+      - name: Icono y versión
+        run: |
+          RES=android/app/src/main/res
+          rm -rf $RES/mipmap-anydpi-v26
+          for f in $RES/mipmap-*/ic_launcher*.png; do
+            convert icon-512.png -resize "$(identify -format '%wx%h!' "$f")" "$f"
+          done
+          VERSION=$(node -p "require('./package.json').version")
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"$VERSION\"/" android/app/build.gradle
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      # Con el secreto ANDROID_KEYSTORE_B64 la firma es siempre la misma y la app se puede actualizar encima
+      - name: Firma
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            mkdir -p ~/.android
+            echo "$KEYSTORE" | base64 -d > ~/.android/debug.keystore
+          fi
+
+      - name: Compilar
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk "ShirLyrics-$VERSION.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShirLyrics-apk
+          path: ShirLyrics-*.apk
+
+      - name: Publicar release (una por versión)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "v$VERSION ya existe: sube la versión en package.json para publicar otra."
+          else
+            gh release create "v$VERSION" "ShirLyrics-$VERSION.apk" --target "$GITHUB_SHA" \
+              --title "ShirLyrics $VERSION" \
+              --notes "Descarga el archivo .apk en el teléfono, ábrelo y permite instalar desde esta fuente."
+          fi

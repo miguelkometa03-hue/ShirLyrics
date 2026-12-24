@@ -118,3 +118,14 @@
             .sub-line[data-type="es"][data-size="lg"] { font-size: 1.4rem; }
             .sub-line[data-type="es"][data-size="md"] { font-size: 1.2rem; }
         }
+
+        .slide video { width: 100%; height: 100%; object-fit: cover; }
+        #imageList { max-height: 320px; }
+        .scene-item { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: rgba(0,0,0,.3); padding: 6px; border-radius: 6px; color: #aaa; font-size: .75rem; }
+        .scene-item img, .scene-item video { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; background: #222; }
+        .scene-item input { width: 52px; margin-left: 4px; background: rgba(0,0,0,.4); border: 1px solid #444; color: #fff; border-radius: 4px; padding: 4px; }
+        .scene-item button, .variants button { background: rgba(255,184,0,.15); border: 0; color: #ffb800; border-radius: 12px; padding: 6px 9px; cursor: pointer; }
+        .variants { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        #sceneViewer { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; pointer-events: all; }
+        #sceneViewer img, #sceneViewer video { max-width: 95vw; max-height: 80vh; }
+        #sceneViewer button { background: #ffb800; border: 0; border-radius: 30px; padding: 10px 20px; font-weight: 700; }
