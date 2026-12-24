@@ -1,0 +1,186 @@
+# Palabras con varias pronunciaciones
+
+Se conservó la primera (la que la app ya usaba). Corrige en `dictionary.js` las que estén mal.
+
+| Hebreo | En uso | Descartadas |
+|---|---|---|
+| שבתי | shabati | shavti |
+| מקווה | mekave | mekava |
+| תקווה | tikva | tikve |
+| מספר | mesaper | mispar |
+| לבן | leben | lavan |
+| מדבר | medaber | midbar |
+| המתנה | hamtana | hamatana |
+| עונה | one | ona |
+| לקחת | lakajat | lakajta |
+| עיניך | eineja | einerja |
+| לסלוח | lislóaj | lisloaj |
+| ללכת | lalejet | lalajet |
+| לראות | lirót | lirot |
+| רואה | roe | roa |
+| לנגן | lenaguén | lenaguen |
+| מנגן | menaguén | menaguen |
+| מנגנת | menaguénet | menaguenet |
+| תנגן | tenaguén | tenaguen |
+| נגן | naguén | naguen |
+| כוכב | kojáv | kojav |
+| גשם | geshem | gueshem |
+| הגשם | hageshem | hagueshem |
+| בגשם | bageshem | bagueshem |
+| כגשם | kegeshem | kegueshem |
+| בוכה | boje | boja |
+| מתגעגעת | mitgaaguéat | mitgaagueat |
+| מתגעגע | mitgaaguéa | mitgaaguea |
+| להתגעגע | lehitgaaguéa | lehitgaaguea |
+| לכעוס | lijós | lijos |
+| לדעת | ladáat | ladaat |
+| יודעת | yodáat | yodaat |
+| דעת | dáat | daat |
+| משתנה | mishtane | mishtana |
+| מחכה | mejake | mejaka |
+| תבקש | tebakesh | tevakesh |
+| רביעי | revií | revii |
+| רביעית | reviít | reviit |
+| הרביעי | harevií | harevii |
+| שמונה | shmona | shmone |
+| חצי | jatzí | jatzi |
+| חצאים | jatzaím | jatzaim |
+| חציי | jatzéi | jatzei |
+| החצי | hajatzí | hajatzi |
+| בחצי | bajatzí | bajatzi |
+| רבעים | revaím | revaim |
+| רבעי | rivéi | rivei |
+| צבעים | tzvaím | tzvaim |
+| צבעי | tziví | tzivi |
+| לבנים | levaním | levanim |
+| שחורים | shjorím | shjorim |
+| אדומים | adumím | adumim |
+| כחולים | kjulím | kjulim |
+| ירוקים | yerukím | yerukim |
+| צהובים | tzehuvím | tzehuvim |
+| ורודים | vrudím | vrudim |
+| סגולים | sgulím | sgulim |
+| חומים | jumím | jumim |
+| אפורים | afurím | afurim |
+| זהבים | zehavím | zehavim |
+| זהבי | zehaví | zehavi |
+| כספים | ksafím | ksafim |
+| כספי | kaspí | kaspi |
+| גדולים | gdolím | gdolim |
+| קטנים | ktaním | ktanim |
+| ארוכים | arukím | arukim |
+| קצרים | ktzarím | ktzarim |
+| רחבים | rejavím | rejavim |
+| צרים | tzarím | tzarim |
+| עגולים | agulím | agulim |
+| ישרים | yesharím | yesharim |
+| ישנים | yeshaním | yeshanim, yeshenim |
+| חזקים | jazakím | jazakim |
+| חלשים | jalashím | jalashim |
+| יפה | yafe | yafa |
+| יפים | yafím | yafim |
+| מכוערים | mejoarím | mejoarim |
+| לחמים | lejamím | lejamim |
+| לחמי | lajmí | lajmi |
+| חלבי | jalaví | jalavi |
+| ביצים | beitzím | beitzim |
+| ביצתי | beitzatí | beitzati |
+| בביצה | bebeitza | bebeiza |
+| דגים | dagím | dagim |
+| בשרים | bsarím | bsarim |
+| בשרי | bsarí | bsari |
+| תפוחים | tapujím | tapujim |
+| ענבים | anavím | anavim |
+| זיתים | zeitím | zeitim |
+| דבשים | dvashím | dvashim |
+| דבשי | divshí | divshi |
+| מלחים | melajím | melajim |
+| מלחי | miljí | milji |
+| סוכרים | sukarím | sukarim |
+| סוכרי | sukrí | sukri |
+| שולחני | shuljaní | shuljani |
+| מיטתי | mitatí | mitati |
+| חלוני | jaloní | jaloni |
+| מטבחים | mitbajím | mitbajim |
+| מטבחי | mitbají | mitbaji |
+| אוכלים | ojlím | ojlim |
+| בזמן | bazman | bezman |
+| תלמד | tilmad | telamed |
+| אם | em | im |
+| סבים | savím | savim |
+| דודים | dodím | dodim |
+| חברים | javerím | javerim |
+| תיקים | tikím | tikim |
+| ערים | arím | arim |
+| כפרים | kfarím | kfarim |
+| עננים | ananím | ananim |
+| חום | jum | jom |
+| גנים | ganím | ganim |
+| מחשבים | majshevím | majshev im |
+| טלפונים | telefoním | telefonim |
+| דפים | dapím | dapim |
+| ספרים | sfarím | sfarim |
+| שעונים | sheoním | sheonim |
+| רצפה | ritza | ritzpa |
+| בגדים | bgadím | bgadim |
+| מכנס | mijnas | mij nas |
+| מכנסיים | mijnasaim | mij nasaim |
+| כובעים | kovaím | kova im |
+| מעילים | meilím | meilim |
+| צעיפים | tzeifím | tzeifim |
+| אנ'רואה | anroe | anroa |
+| אנ'מקווה | anmekave | anmekava |
+| אנ'מחכה | anmejake | anmejaka |
+| אנ'בוכה | anboje | anboja |
+| ל'ך | leja | laj |
+| ב'ך | beja | baj |
+| מ'ך | mija | mej |
+| כפרהעליך | kaparaaleja | kaparaalaij |
+| חולהעליך | jolealeja | jolealaij |
+| מתעליך | metalaij | metaleja |
+| שרוףעליך | sarufaleja | sarufalaij |
+| אל תלך | alt elej | altelej |
+| אני איתך | aniitja | aniitaj |
+| אני שלך | anishelja | anishelaj |
+| שלך | shelja | shelaj |
+| איתך | itja | itaj |
+| אצלך | etzlja | etzlaj |
+| בלעדייך | biladaij | biladaija |
+| לידך | leyadja | leyadaj |
+| מאחורייך | meajoraij | meajoraija |
+| לפנייך | lifneij | lifneija |
+| אחרייך | ajaraij | ajaraija |
+| בתוכך | betojja | betojaj |
+| מחוץ לך | mijutzlja | mijutzlaj |
+| מה'שלומך | mashlomja | mashlomaj |
+| מה'איתך | maitja | maitaj |
+| איפה'היית | eifohayit | eifohayta |
+| לא'רואה | loroe | loroa |
+| לא'רוצה | lorotze | lorotza |
+| לא'שלך | loshelja | loshelaj |
+| יש'לי'אותך | yeshliotja | yeshliotaj |
+| יש'לך'אותי | yeshljaoti | yeshljaoti‎ |
+| שר | shar | sar |
+| שרה | shara | sara |
+| עדות | eduyot | edut |
+| שקרים | shkarím | shkarim |
+| חברה | javera | jevra |
+| חברות | javerot | jevrot |
+| ספק | safek | sap ak |
+| שווקים | shvakím | shvakim |
+| רופאים | rofím | rofim |
+| חולה | jole | jola |
+| לידה | leyada | leida |
+| ילדים | yeladím | yeladim |
+| ילדות | yaldot | yeladot, yaldut |
+| זקנים | zkením | zkenim |
+| זקנה | zkena | zikna |
+| שכחה | shija | shikja |
+| עייפות | ayefot | ayefut |
+| אמן | amen | oman |
+| כבדים | kvedím | kvedim |
+| חדשים | jadashím | jadashim |
+| יבשות | yabashot | yeveshot |
+| קרים | karím | karim |
+| כהה | kehe | keha |
+| קשה | kashe | kasha |

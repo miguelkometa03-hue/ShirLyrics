@@ -47,7 +47,7 @@ Está diseñada para creadores de contenido musical hispanohablantes que trabaja
 - **Reproductor sticky** con vista previa del verso actual.
 
 ### 📚 Diccionario hebreo-español con pronunciación
-- Base de **~950 formas léxicas** y expansión dinámica mediante **8 prefijos × 15 sufijos** → **~20.000 combinaciones efectivas**.
+- Base de **3.747 formas** y expansión dinámica mediante **8 prefijos × 15 sufijos**.
 - Análisis de **cobertura en tiempo real** sobre tu letra actual.
 - **Aprendizaje automático**: cada pronunciación que corriges a mano se memoriza palabra por palabra.
 - Tres métodos de auto-relleno:
@@ -109,7 +109,7 @@ Está diseñada para creadores de contenido musical hispanohablantes que trabaja
 
 ```bash
 # Clona el repo
-git clone https://github.com/tu-usuario/shirlyrics.git
+git clone https://github.com/miguelkometa03-hue/shirlyrics.git
 cd shirlyrics
 
 # Sirve los archivos (no abras el HTML directamente: necesitas HTTP)

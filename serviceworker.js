@@ -2,12 +2,12 @@
    ShirLyrics · Service Worker
    Estrategia:
    - App shell → network-first con fallback a cache (siempre fresco)
-   - Assets propios → cache-first con revalidación en background
+   - Archivos propios → network-first con fallback a cache
    - APIs externas → nunca se cachean (siempre red)
    - Todo lo demás → network con fallback a cache
    ============================================================ */
 
-const VERSION       = 'v1.0.0';
+const VERSION       = 'v1.1.0';
 const CACHE_STATIC  = `shirlyrics-static-${VERSION}`;
 const CACHE_RUNTIME = `shirlyrics-runtime-${VERSION}`;
 
@@ -15,9 +15,18 @@ const CACHE_RUNTIME = `shirlyrics-runtime-${VERSION}`;
 const PRECACHE = [
   './',
   './index.html',
+  './styles.css',
+  './dictionary.js',
   './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icon-192.png',
+  './icon-512.png',
+  './js/app.js',
+  './js/proyecto.js',
+  './js/fondos.js',
+  './js/medios.js',
+  './js/video.js',
+  './js/diccionario.js',
+  './js/pwa.js'
 ];
 
 // ============ INSTALL ============
@@ -84,22 +93,17 @@ self.addEventListener('fetch', (event) => {
       return;
     }
 
-    // Assets → cache-first con revalidación en background
+    // Archivos propios → red primero, para no mezclar versiones; cache si no hay red
     event.respondWith(
-      caches.match(req).then(cached => {
-        const networkFetch = fetch(req)
-          .then(resp => {
-            if (resp && resp.ok) {
-              const copy = resp.clone();
-              caches.open(CACHE_STATIC).then(c => c.put(req, copy)).catch(() => {});
-            }
-            return resp;
-          })
-          .catch(() => null);
-
-        // Devuelve cache si existe, si no espera red
-        return cached || networkFetch.then(r => r || new Response('', { status: 504 }));
-      })
+      fetch(req)
+        .then(resp => {
+          if (resp.ok) {
+            const copy = resp.clone();
+            caches.open(CACHE_STATIC).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return resp;
+        })
+        .catch(() => caches.match(req).then(r => r || new Response('', { status: 504 })))
     );
     return;
   }

@@ -7,11 +7,20 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#0a0a1a",
   "theme_color": "#ffb800",
-  "categories": ["music", "productivity", "entertainment", "utilities"],
+  "categories": [
+    "music",
+    "productivity",
+    "entertainment",
+    "utilities"
+  ],
   "prefer_related_applications": false,
   "icons": [
     {
@@ -28,7 +37,7 @@
     },
     {
       "src": "./icon-maskable-512.png",
-      "sizes": "512x512",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "maskable"
     }
@@ -36,25 +45,10 @@
   "screenshots": [
     {
       "src": "./horizontal.png",
-      "sizes": "1920x1080",
+      "sizes": "2736x912",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Editor de letras con subtítulos hebreo-español y exportación MP4"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Grabar video MP4",
-      "short_name": "Grabar",
-      "description": "Exportar la canción actual como video",
-      "url": "./index.html?action=record",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Cargar letra LRC",
-      "short_name": "Cargar LRC",
-      "description": "Importar un archivo LRC con timestamps",
-      "url": "./index.html?action=import"
     }
   ]
 }
