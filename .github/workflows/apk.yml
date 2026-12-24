@@ -31,6 +31,7 @@ jobs:
       - name: Icono y versión
         run: |
           RES=android/app/src/main/res
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null
           rm -rf $RES/mipmap-anydpi-v26
           for f in $RES/mipmap-*/ic_launcher*.png; do
             convert icon-512.png -resize "$(identify -format '%wx%h!' "$f")" "$f"
