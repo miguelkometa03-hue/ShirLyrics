@@ -22,6 +22,10 @@ Descarga el `.apk` de la última versión en [Releases](../../releases/latest), 
 
 Para publicar una versión nueva, sube `version` en `package.json` y haz push a `main`.
 
+## 📚 Añadir palabras al diccionario
+
+Edita [`palabras.txt`](palabras.txt) en GitHub (icono del lápiz), añade líneas `hebreo|pronunciación` y guarda. La app las descarga al abrirse, sin instalar otro APK.
+
 ## 📖 ¿Qué es ShirLyrics?
 
 **ShirLyrics** (del hebreo *shir* · שיר, «canción») es una **aplicación web progresiva** para crear, sincronizar y exportar letras de canciones bilingües —especialmente **hebreo ⇄ español**— con pronunciación latinizada, fondos personalizados y exportación a **video MP4** en múltiples formatos.

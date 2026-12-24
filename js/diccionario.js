@@ -93,15 +93,53 @@
   // Maestro + lo aprendido a mano (lo aprendido tiene prioridad)
   const BASE = parseBase();
   const VARIANTS = window.SHIRLYRICS_VARIANTS = {};
+
+  // ----- Palabras añadidas: hebreo|pronunciación[|otra lectura] -----
+  function parseWords(text) {
+    const words = {}, variants = {};
+    for (const line of String(text).split('\n')) {
+      if (line.trim().startsWith('#')) continue;
+      const [w, ...p] = line.split('|').map(x => x.trim());
+      const key = (w || '').replace(/[\u0591-\u05C7]/g, '');
+      const opts = p.filter(Boolean);
+      if (!/[\u05D0-\u05EA]/.test(key) || !opts.length) continue;
+      words[key] = opts[0];
+      if (opts.length > 1) variants[key] = opts;
+    }
+    return { words, variants };
+  }
   for (const line of RAW.split('\n')) {
     const [w, ...p] = line.trim().split('|');
     if (w && p.length > 1) VARIANTS[w] = p;
   }
-  renderEditor();
+
+  // palabras.txt: la copia incluida y, si hay internet, la más reciente de GitHub
+  const REMOTE = 'https://raw.githubusercontent.com/miguelkometa03-hue/ShirLyrics/main/palabras.txt';
+  const CACHE = 'shirlyrics_palabras_v1';
+  let shared = {};
+  function useShared(text) {
+    const p = parseWords(text);
+    shared = p.words;
+    Object.assign(VARIANTS, p.variants);
+    renderEditor();
+    return Object.keys(shared).length;
+  }
+  async function updateShared() {
+    const r = await fetch(REMOTE, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const text = await r.text();
+    localStorage.setItem(CACHE, text);
+    return useShared(text);
+  }
+  (async () => {
+    const saved = localStorage.getItem(CACHE);
+    try { useShared(saved ?? await (await fetch('./palabras.txt')).text()); } catch (e) {}
+    updateShared().catch(() => {});
+  })();
   function getDict() {
     let learned = {};
     try { learned = JSON.parse(localStorage.getItem('yeshbotov_pron_dict_v1')) || {}; } catch (e) {}
-    return { ...BASE, ...learned };
+    return { ...BASE, ...shared, ...learned };
   }
 
   // ============================================================
@@ -192,4 +230,46 @@
   }
 
   console.log('📖 BLOQUE 5 v2 cargado · Diccionario maestro expandido (A-N)');
+
+  // ----- Panel "Mi diccionario" -----
+  const readLearned = () => { try { return JSON.parse(localStorage.getItem('yeshbotov_pron_dict_v1')) || {}; } catch (e) { return {}; } };
+  const panel = document.createElement('div');
+  panel.id = 'dictPanel';
+  panel.innerHTML = `
+    <div class="section-divider">📚 Mi diccionario</div>
+    <p>Pega palabras, una por línea: <b>שלום|shalom</b></p>
+    <textarea id="dictText" dir="auto" placeholder="שלום|shalom"></textarea>
+    <button id="dictAdd">➕ Añadir</button>
+    <button id="dictFile">📁 Cargar .txt</button>
+    <button id="dictSave">⬇ Exportar</button>
+    <button id="dictSync">🔄 Actualizar de GitHub</button>
+    <input type="file" id="dictInput" accept=".txt,text/plain" hidden>`;
+  const title = [...document.querySelectorAll('#editorPanel .section-divider')].find(d => d.textContent.includes('Subtítulos'));
+  title.before(panel);
+  const get = id => panel.querySelector('#' + id);
+  function addWords(text) {
+    const p = parseWords(text), n = Object.keys(p.words).length;
+    if (!n) return alert('No encontré líneas con el formato hebreo|pronunciación');
+    const learned = { ...readLearned(), ...p.words };
+    localStorage.setItem('yeshbotov_pron_dict_v1', JSON.stringify(learned));
+    Object.assign(VARIANTS, p.variants);
+    get('dictText').value = '';
+    renderEditor();
+    alert(n + ' palabra(s) guardadas');
+  }
+  get('dictAdd').onclick = () => addWords(get('dictText').value);
+  get('dictFile').onclick = () => get('dictInput').click();
+  get('dictInput').onchange = async e => {
+    const f = e.target.files[0];
+    if (f) addWords(await f.text());
+    e.target.value = '';
+  };
+  get('dictSave').onclick = () => {
+    const lines = Object.entries(readLearned()).map(([w, p]) => w + '|' + [p, ...(VARIANTS[w] || []).filter(x => x !== p)].join('|'));
+    if (!lines.length) return alert('Todavía no has añadido ni corregido palabras');
+    saveBlob(new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }), 'mis_palabras.txt');
+  };
+  get('dictSync').onclick = () => updateShared()
+    .then(n => alert('Diccionario actualizado: ' + n + ' palabra(s) de palabras.txt'))
+    .catch(() => alert('No pude conectar con GitHub. Revisa tu conexión.'));
 })();

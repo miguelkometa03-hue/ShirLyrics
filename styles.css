@@ -9,7 +9,6 @@
         .slide.zooming { transform: scale(1.12); transition: transform 15s ease; }
 
         #overlay { position: fixed; inset: 0; background: rgba(10,5,20,0.40); z-index: 1; pointer-events: none; }
-        #particles-canvas { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
 
         #content { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 2rem; color: #fff; text-align: center; pointer-events: none; }
         #section-title, #translit-line { display: none !important; }
@@ -129,3 +128,25 @@
         #sceneViewer { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; pointer-events: all; }
         #sceneViewer img, #sceneViewer video { max-width: 95vw; max-height: 80vh; }
         #sceneViewer button { background: #ffb800; border: 0; border-radius: 30px; padding: 10px 20px; font-weight: 700; }
+
+        /* ---- Botones principales visibles ---- */
+        #replay-btn, #editToggle, #playPauseBtn, #helpBtn { position: fixed; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255,184,0,.6); background: rgba(10,8,25,.7); color: #ffb800; font-size: 1.3rem; opacity: 1; z-index: 20; pointer-events: all; cursor: pointer; transition: opacity .4s; transform: none; top: auto; right: auto; left: auto; bottom: calc(18px + env(safe-area-inset-bottom)); }
+        #replay-btn { left: calc(50% - 100px); }
+        #replay-btn::before { content: '↺'; }
+        #playPauseBtn { left: calc(50% - 28px); }
+        #playPauseBtn::before { content: '▶'; }
+        body.playing #playPauseBtn::before { content: '❚❚'; }
+        #editToggle { left: calc(50% + 44px); }
+        #editToggle::before { content: '✏️'; }
+        #helpBtn { bottom: auto; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 40px; height: 40px; }
+        body.clean #replay-btn, body.clean #editToggle, body.clean #playPauseBtn, body.clean #helpBtn { opacity: 0; }
+        #guide { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(5,3,15,.9); align-items: center; justify-content: center; padding: 20px; pointer-events: all; }
+        #guide.on { display: flex; }
+        #guide > div { max-width: 360px; max-height: 100%; overflow-y: auto; background: #1b1e30; border: 1px solid #ffb800; border-radius: 16px; padding: 20px; color: #eee; text-align: center; line-height: 1.5; touch-action: pan-y; }
+        #guide img { width: 72px; height: 72px; border-radius: 50%; }
+        #guide h2 { color: #ffb800; font-size: 1.2rem; margin: 8px 0; }
+        #guide ul { text-align: left; margin: 12px 0 16px 18px; }
+        #guide button, #dictPanel button { background: #ffb800; color: #1b1e30; border: 0; border-radius: 24px; padding: 10px 16px; margin: 4px; font-weight: 700; cursor: pointer; }
+        #dictPanel { color: #ccc; font-size: .85rem; }
+        #dictPanel textarea { width: 100%; min-height: 110px; margin: 8px 0; background: rgba(0,0,0,.4); color: #fff; border: 1px solid #444; border-radius: 8px; padding: 8px; }
+        #brand { bottom: calc(86px + env(safe-area-inset-bottom)); }

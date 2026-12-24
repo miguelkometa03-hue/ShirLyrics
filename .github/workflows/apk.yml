@@ -32,9 +32,21 @@ jobs:
         run: |
           RES=android/app/src/main/res
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null
-          rm -rf $RES/mipmap-anydpi-v26
+          LOGO=icon-maskable-512.png
+          BG=$(convert $LOGO -format '%[hex:p{5,5}]' info: | cut -c1-6)
+          # Icono clásico: el logo ocupa todo el cuadro. Adaptable (Android 8+): el aro llena el círculo visible
           for f in $RES/mipmap-*/ic_launcher*.png; do
-            convert icon-512.png -resize "$(identify -format '%wx%h!' "$f")" "$f"
+            SIZE=$(identify -format '%w' "$f")
+            case "$f" in
+              *foreground*) convert $LOGO -resize $((SIZE*76/100))x$((SIZE*76/100)) -background "#$BG" -gravity center -extent ${SIZE}x${SIZE} "$f" ;;
+              *) convert $LOGO -resize ${SIZE}x${SIZE} "$f" ;;
+            esac
+          done
+          sed -i "s/#[0-9A-Fa-f]\{6\}/#$BG/" $RES/values/ic_launcher_background.xml
+          # Pantalla de arranque con el mismo logo
+          for f in $RES/drawable*/splash.png; do
+            SIZE=$(identify -format '%wx%h' "$f")
+            convert $LOGO -resize 288x288 -background "#$BG" -gravity center -extent $SIZE "$f"
           done
           VERSION=$(node -p "require('./package.json').version")
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"$VERSION\"/" android/app/build.gradle

@@ -1,0 +1,4 @@
+# Palabras nuevas para ShirLyrics
+# Una por línea:  hebreo|pronunciación
+# Varias lecturas: hebreo|principal|otra
+# Lo que escribas aquí corrige y amplía el diccionario de la app.
