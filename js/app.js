@@ -483,7 +483,7 @@
           box.innerHTML = `
             <div class="section-divider">🧩 Cargar letra (con o sin tiempos)</div>
             <textarea id="bOriginal" placeholder="Pega la letra. Si trae tiempos [mm:ss.xx] los detecto. Si no, la marcas tocando la pantalla."></textarea>
-            <div class="bRow"><button id="bCreate">📥 Cargar letra</button><button id="bFileBtn">📂 Abrir .lrc</button><input type="file" id="bFile" accept=".lrc,.txt,text/plain" hidden></div>
+            <div class="bRow"><button id="bCreate">📥 Cargar letra</button><button id="bFileBtn">📂 Abrir .lrc</button><input type="file" id="bFile" hidden></div>
             <div class="bRow"><button id="bTranslate">🌐 Traducir</button><button id="bMarkNext">⏱ Marcar siguiente</button><button id="bPad">🎯 Modo marcar</button></div>
             <div id="bStatus"></div>`;
           listHeader.before(box);

@@ -22,6 +22,12 @@ Descarga el `.apk` de la última versión en [Releases](../../releases/latest), 
 
 Para publicar una versión nueva, sube `version` en `package.json` y haz push a `main`.
 
+## 🎙 Transcribir una canción
+
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/miguelkometa03-hue/ShirLyrics/blob/main/transcribir.ipynb)
+
+Usa el modelo grande de [ivrit.ai](https://huggingface.co/ivrit-ai/whisper-large-v3-ct2) en la GPU gratuita de Colab y entrega un `.lrc` para abrir en la app.
+
 ## 📚 Añadir palabras al diccionario
 
 Edita [`palabras.txt`](palabras.txt) en GitHub (icono del lápiz), añade líneas `hebreo|pronunciación` y guarda. La app las descarga al abrirse, sin instalar otro APK.

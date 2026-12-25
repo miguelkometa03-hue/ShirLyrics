@@ -49,6 +49,11 @@
     '🖼 Fondos': [bgEditor, fold('🔎 Buscar fondos libres', imgSearch)],
     '🎨 Estilo': [style]
   };
+  // ----- Transcriptor (cuaderno de Colab del repositorio) -----
+  const transcribe = () => window.open('https://colab.research.google.com/github/miguelkometa03-hue/ShirLyrics/blob/main/transcribir.ipynb', '_blank');
+  const transcribeRow = el('div', { className: 'chipRow' }, el('button', { textContent: '🎙 Transcribir canción en hebreo', onclick: transcribe }));
+  panes['🎵 Canción'].splice(2, 0, transcribeRow);
+
   const bar = el('div', { id: 'tabBar' });
   const body = el('div', { id: 'tabBody' });
   const actions = panel.querySelector('.editor-actions');
