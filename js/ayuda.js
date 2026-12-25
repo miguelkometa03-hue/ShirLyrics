@@ -20,7 +20,7 @@
       <ul>
         <li><b>✏️ Editor</b>: carga tu canción, la letra y los fondos.</li>
         <li><b>▶ Reproducir</b> y <b>↺ Reiniciar</b> la canción.</li>
-        <li>En el editor, <b>Exportar video</b> crea el archivo final.</li>
+        <li>En el editor, <b>⬆ Exportar</b> crea el video final.</li>
         <li>Al reproducir, los botones se esconden. Toca la pantalla para verlos.</li>
       </ul>
       <button id="guideEdit">✏️ Abrir el editor</button>

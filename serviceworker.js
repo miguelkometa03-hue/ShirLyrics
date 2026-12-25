@@ -7,7 +7,7 @@
    - Todo lo demás → network con fallback a cache
    ============================================================ */
 
-const VERSION       = 'v1.3.0';
+const VERSION       = 'v1.4.0';
 const CACHE_STATIC  = `shirlyrics-static-${VERSION}`;
 const CACHE_RUNTIME = `shirlyrics-runtime-${VERSION}`;
 
@@ -26,6 +26,8 @@ const PRECACHE = [
   './js/medios.js',
   './js/escenas.js',
   './js/ayuda.js',
+  './js/estilo.js',
+  './js/pestanas.js',
   './palabras.txt',
   './vendor/mediabunny.min.mjs',
   './js/video.js',

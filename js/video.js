@@ -169,40 +169,44 @@
     ctx.textBaseline = 'middle';
     ctx.fillText(brandText, bx + bw / 2, by + bh / 2);
 
-    // Subtítulos
+    // Subtítulos (colores, letra, tamaño y animación elegidos en "Estilo")
     const idx = getActiveIndex(t);
     if (idx < 0) return;
     const line = lyrics[idx];
-    const cx = W / 2;
-
-    if (line.hebrew) {
-      const fs = Math.round(base * 0.062);
-      ctx.font = `500 ${fs}px 'Segoe UI', Arial, sans-serif`;
-      ctx.fillStyle = '#ffd700';
+    const st = window.subStyle.get();
+    const family = window.subStyle.font();
+    const k = st.size / 100;
+    const p = st.anim === 'ninguna' ? 1 : Math.min(1, Math.max(0, (t + 0.15 - line.start) / 0.3));
+    const block = (text, size, weight, color, y, width, gap) => {
+      if (!text) return;
+      const fs = Math.round(base * size * k);
+      ctx.save();
+      ctx.globalAlpha = p;
+      ctx.translate(W / 2, H * y + (st.anim === 'subir' ? (1 - p) * base * 0.06 : 0));
+      if (st.anim === 'zoom') ctx.scale(0.75 + 0.25 * p, 0.75 + 0.25 * p);
+      ctx.font = `${weight} ${fs}px ${family}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const ls = wrapText(ctx, line.hebrew, W * 0.9);
-      const y0 = H * 0.36;
-      ls.forEach((l, i) => ctx.fillText(l, cx, y0 + i * fs * 1.4));
-    }
-    if (line.pron) {
-      const fs = Math.round(base * 0.042);
-      ctx.font = `600 ${fs}px 'Segoe UI', Arial, sans-serif`;
-      ctx.fillStyle = '#cfe6ff';
-      ctx.textAlign = 'center';
-      const ls = wrapText(ctx, line.pron, W * 0.85);
-      const y0 = H * 0.52;
-      ls.forEach((l, i) => ctx.fillText(l, cx, y0 + i * fs * 1.3));
-    }
-    if (line.spanish) {
-      const fs = Math.round(base * 0.075);
-      ctx.font = `700 ${fs}px 'Segoe UI', Arial, sans-serif`;
-      ctx.fillStyle = '#fff8e7';
-      ctx.textAlign = 'center';
-      const ls = wrapText(ctx, line.spanish, W * 0.9);
-      const y0 = H * 0.64;
-      ls.forEach((l, i) => ctx.fillText(l, cx, y0 + i * fs * 1.3));
-    }
+      const ls = wrapText(ctx, text, W * width);
+      if (st.box) {
+        const w = Math.max(...ls.map(l => ctx.measureText(l).width)) + fs;
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.beginPath();
+        const h = fs * gap * (ls.length - 1) + fs * 1.6;
+        if (ctx.roundRect) ctx.roundRect(-w / 2, -fs * 0.8, w, h, fs * 0.35);
+        else ctx.rect(-w / 2, -fs * 0.8, w, h);
+        ctx.fill();
+      } else {
+        ctx.shadowColor = 'rgba(0,0,0,0.9)';
+        ctx.shadowBlur = fs * 0.3;
+      }
+      ctx.fillStyle = color;
+      ls.forEach((l, i) => ctx.fillText(l, 0, i * fs * gap));
+      ctx.restore();
+    };
+    block(line.hebrew, 0.062, 500, st.he, 0.36, 0.9, 1.4);
+    block(line.pron, 0.042, 600, st.pr, 0.52, 0.85, 1.3);
+    block(line.spanish, 0.075, 700, st.es, 0.64, 0.9, 1.3);
   }
 
   // ================= Precarga de escenas (mismo orden que imageUrls) =================

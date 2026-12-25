@@ -150,3 +150,29 @@
         #dictPanel { color: #ccc; font-size: .85rem; }
         #dictPanel textarea { width: 100%; min-height: 110px; margin: 8px 0; background: rgba(0,0,0,.4); color: #fff; border: 1px solid #444; border-radius: 8px; padding: 8px; }
         #brand { bottom: calc(86px + env(safe-area-inset-bottom)); }
+
+        /* ---- Editor por pestañas ---- */
+        #topActions { display: flex; gap: 8px; margin: 6px 0; }
+        #topActions button { flex: 1; }
+        #topActions button, .chipRow button { background: #ffb800; color: #1a0a2e; border: 0; border-radius: 24px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+        .chipRow { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+        #tabBar { display: flex; gap: 4px; }
+        #tabBar button { flex: 1; background: transparent; color: #aaa; border: 0; border-bottom: 3px solid transparent; padding: 10px 2px; font-size: .8rem; cursor: pointer; }
+        #tabBar button.on { color: #ffb800; border-bottom-color: #ffb800; }
+        #tabBody .pane { display: none; }
+        #tabBody .pane.on { display: block; }
+        .fold { margin: 10px 0; border: 1px solid rgba(255,184,0,.2); border-radius: 10px; padding: 10px; }
+        .fold summary { color: #ffb800; cursor: pointer; }
+        .fold .section-divider { display: none; }
+        .styleGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; color: #ccc; font-size: .85rem; margin-bottom: 14px; }
+        .styleGrid input[type=color] { width: 100%; height: 36px; border: 0; background: none; }
+        .styleGrid select { background: #15102a; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 8px; }
+        .sheet { display: none; position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,.7); align-items: flex-end; justify-content: center; pointer-events: all; }
+        .sheet.on { display: flex; }
+        .sheet > div { width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; background: #150f26; border-radius: 18px 18px 0 0; padding: 18px; color: #eee; touch-action: pan-y; }
+        .sheet h3 { color: #ffb800; margin-bottom: 10px; }
+        .sheetClose { width: 100%; margin-top: 8px; background: rgba(255,255,255,.1); color: #eee; border: 0; border-radius: 24px; padding: 10px; cursor: pointer; }
+        /* Cabecera compacta en el teléfono */
+        #editorPanel h2 { font-size: 1.05rem; margin-bottom: 8px; padding-bottom: 8px; letter-spacing: 1px; }
+        #spTop, #spPrev:not(:has(div:not(:empty))) { display: none; }
+        #exportSheet .section-divider { display: none; }

@@ -706,6 +706,7 @@
             if (lyrics.length && !confirm('¿Reemplazar los subtítulos actuales?')) return;
             pushUndo();
             lyrics = r.lines;
+            if (window.applySongTags) applySongTags($('bOriginal').value);
             relink(); persist(); renderEditor(); updateHint();
             status(r.timed
               ? '✔ LRC detectado: ' + r.timed + ' líneas con tiempo' + (r.untimed ? ' y ' + r.untimed + ' sin tiempo (márcalas)' : '')
