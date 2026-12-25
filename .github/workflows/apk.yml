@@ -27,6 +27,7 @@ jobs:
           npm run build
           npx cap add android
           npx cap sync android
+          cp android-src/*.java android/app/src/main/java/io/github/miguelkometa/shirlyrics/
 
       - name: Icono y versión
         run: |

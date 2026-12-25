@@ -91,7 +91,7 @@ function sceneTick() {
 async function saveBlob(blob, name) {
   const cap = window.Capacitor;
   if (cap && cap.isNativePlatform && cap.isNativePlatform()) {
-    const { Filesystem, Share } = cap.Plugins;
+    const { Filesystem, Share, Guardar } = cap.Plugins;
     const CHUNK = 3 * 512 * 1024; // múltiplo de 3: cada trozo es base64 válido
     let uri = '';
     for (let o = 0; o === 0 || o < blob.size; o += CHUNK) {
@@ -104,7 +104,20 @@ async function saveBlob(blob, name) {
       if (o === 0) uri = (await Filesystem.writeFile({ path: name, data, directory: 'CACHE' })).uri;
       else await Filesystem.appendFile({ path: name, data, directory: 'CACHE' });
     }
-    try { await Share.share({ title: name, files: [uri] }); } catch (e) { console.warn('Compartir:', e.message); }
+    const compartir = async () => {
+      try { await Share.share({ title: name, files: [uri] }); } catch (e) { console.warn('Compartir:', e.message); }
+    };
+    let mime = (blob.type || '').split(';')[0];
+    // con otro tipo, Android añadiría ".txt" a los .lrc
+    if (!/^(video|image|audio)\/|^application\/json$/.test(mime)) mime = 'application/octet-stream';
+    let carpeta;
+    try {
+      ({ carpeta } = await Guardar.guardar({ uri, name, mime }));
+    } catch (e) {
+      alert('No se pudo guardar en el teléfono (' + e.message + '). Elige una app para conservar el archivo.');
+      return compartir();
+    }
+    if (confirm('✔ Guardado en ' + carpeta + '/' + name + '\n\n¿Quieres compartirlo también?')) await compartir();
     return;
   }
   const a = document.createElement('a');
