@@ -140,6 +140,10 @@
     if (el) {
       try {
         if (el.tagName === 'VIDEO') { if (el.readyState >= 2) drawVideoCover(ctx, el, W, H); }
+        else if (el.frames) {
+          const s = at.local % el.total;
+          drawImageCover(ctx, (el.frames.find(f => s < f.end) || el.frames[0]).bmp, W, H, 1);
+        }
         else drawImageCover(ctx, el, W, H, 1.08 + 0.04 * (at.local / at.dur));
       } catch (e) {}
     }
@@ -223,8 +227,34 @@
       el.src = url;
     });
   }
+  // GIF / WebP animados: el canvas solo dibuja el primer cuadro, así que se decodifican todos
+  async function loadAnimation(item) {
+    const { type, url } = sceneInfo(item);
+    if (type !== 'img' || !('ImageDecoder' in window)) return null;
+    try {
+      const blob = await (await fetch(url)).blob();
+      if (!/^image\/(gif|webp)$/.test(blob.type)) return null;
+      const dec = new ImageDecoder({ data: await blob.arrayBuffer(), type: blob.type });
+      await dec.tracks.ready;
+      await dec.completed;
+      const count = Math.min(dec.tracks.selectedTrack.frameCount, 300);
+      if (count < 2) return null;
+      const frames = [];
+      let total = 0;
+      for (let i = 0; i < count; i++) {
+        const { image } = await dec.decode({ frameIndex: i });
+        const k = Math.min(1, 960 / Math.max(image.displayWidth, image.displayHeight)); // ahorra memoria
+        const bmp = await createImageBitmap(image, { resizeWidth: Math.round(image.displayWidth * k), resizeHeight: Math.round(image.displayHeight * k) });
+        total += (image.duration || 100000) / 1e6;
+        frames.push({ bmp, end: total });
+        image.close();
+      }
+      dec.close();
+      return { frames, total };
+    } catch (e) { console.warn('Animación:', e.message); return null; }
+  }
   async function preloadScenes() {
-    const scenes = await Promise.all(imageUrls.map(loadElement));
+    const scenes = await Promise.all(imageUrls.map(async item => (await loadAnimation(item)) || loadElement(item)));
     const bad = scenes.filter(s => !s).length;
     if (bad && !confirm(bad + ' fondo(s) no se pudieron cargar y saldrán en negro. ¿Continuar?')) cancelFlag = true;
     return scenes;

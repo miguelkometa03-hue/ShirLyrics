@@ -7,7 +7,7 @@
    - Todo lo demás → network con fallback a cache
    ============================================================ */
 
-const VERSION       = 'v1.5.1';
+const VERSION       = 'v1.5.2';
 const CACHE_STATIC  = `shirlyrics-static-${VERSION}`;
 const CACHE_RUNTIME = `shirlyrics-runtime-${VERSION}`;
 

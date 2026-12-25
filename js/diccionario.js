@@ -85,13 +85,17 @@
   //  5. Helpers
   // ============================================================
   const hWords = s => (s || '')
+    .replace(/\u05BE/g, ' ')
     .replace(/[\u0591-\u05C7]/g, '')
     .split(/\s+/)
     .map(w => w.replace(/[^\u05D0-\u05EA]/g, ''))
     .filter(Boolean);
 
+  const norm = w => String(w).replace(/[^\u05D0-\u05EA]/g, '');
+  const normKeys = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [norm(k), v]));
+
   // Maestro + lo aprendido a mano (lo aprendido tiene prioridad)
-  const BASE = parseBase();
+  const BASE = normKeys(parseBase());
   const VARIANTS = window.SHIRLYRICS_VARIANTS = {};
 
   // ----- Palabras añadidas: hebreo|pronunciación[|otra lectura] -----
@@ -100,9 +104,9 @@
     for (const line of String(text).split('\n')) {
       if (line.trim().startsWith('#')) continue;
       const [w, ...p] = line.split('|').map(x => x.trim());
-      const key = (w || '').replace(/[\u0591-\u05C7]/g, '');
+      const key = norm(w || '');
       const opts = p.filter(Boolean);
-      if (!/[\u05D0-\u05EA]/.test(key) || !opts.length) continue;
+      if (!key || !opts.length) continue;
       words[key] = opts[0];
       if (opts.length > 1) variants[key] = opts;
     }
@@ -139,7 +143,7 @@
   function getDict() {
     let learned = {};
     try { learned = JSON.parse(localStorage.getItem('yeshbotov_pron_dict_v1')) || {}; } catch (e) {}
-    return { ...BASE, ...shared, ...learned };
+    return { ...BASE, ...shared, ...normKeys(learned) };
   }
 
   // ============================================================
@@ -242,6 +246,7 @@
     <button id="dictAdd">➕ Añadir</button>
     <button id="dictFile">📁 Cargar .txt</button>
     <button id="dictSave">⬇ Exportar</button>
+    <button id="dictUp">📤 Subir a GitHub</button>
     <button id="dictSync">🔄 Actualizar de GitHub</button>
     <input type="file" id="dictInput" accept=".txt,text/plain" hidden>`;
   const title = [...document.querySelectorAll('#editorPanel .section-divider')].find(d => d.textContent.includes('Subtítulos'));
@@ -268,6 +273,17 @@
     const lines = Object.entries(readLearned()).map(([w, p]) => w + '|' + [p, ...(VARIANTS[w] || []).filter(x => x !== p)].join('|'));
     if (!lines.length) return alert('Todavía no has añadido ni corregido palabras');
     saveBlob(new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }), 'mis_palabras.txt');
+  };
+  get('dictUp').onclick = () => {
+    const lines = Object.entries(readLearned()).map(([w, p]) => w + '|' + p);
+    if (!lines.length) return alert('Todavía no has añadido ni corregido palabras');
+    const t = get('dictText');
+    t.value = lines.join('\n'); t.select();
+    const ok = document.execCommand('copy');
+    if (!ok) return alert('No pude copiar. Copia el texto del cuadro y pégalo en palabras.txt en GitHub.');
+    t.value = '';
+    alert(lines.length + ' palabra(s) copiadas. Ahora se abre palabras.txt en GitHub: pega al final y toca "Commit changes".');
+    window.open('https://github.com/miguelkometa03-hue/ShirLyrics/edit/main/palabras.txt', '_blank');
   };
   get('dictSync').onclick = () => updateShared()
     .then(n => alert('Diccionario actualizado: ' + n + ' palabra(s) de palabras.txt'))

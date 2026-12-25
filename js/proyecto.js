@@ -160,14 +160,15 @@
       const pStatus = t => { $('pStatus').textContent = t; };
 
       const DK = 'yeshbotov_pron_dict_v1';
-      let dict = {};
-      try { dict = JSON.parse(localStorage.getItem(DK)) || {}; } catch (e) {}
-      const hWords = s => (s || '').replace(/[\u0591-\u05C7]/g, '').split(/\s+/).map(w => w.replace(/[^\u05D0-\u05EA]/g, '')).filter(Boolean);
+      // se lee siempre de nuevo: el panel "Mi diccionario" también escribe aquí
+      const readDict = () => { try { return JSON.parse(localStorage.getItem(DK)) || {}; } catch (e) { return {}; } };
+      const hWords = s => (s || '').replace(/\u05BE/g, ' ').replace(/[\u0591-\u05C7]/g, '').split(/\s+/).map(w => w.replace(/[^\u05D0-\u05EA]/g, '')).filter(Boolean);
       const pWords = s => (s || '').split(/\s+/).map(w => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '')).filter(Boolean);
 
       function learn(l) {
         const h = hWords(l.hebrew), p = pWords(l.pron);
         if (!h.length || h.length !== p.length) return;
+        const dict = readDict();
         h.forEach((w, i) => { dict[w] = p[i]; });
         try { localStorage.setItem(DK, JSON.stringify(dict)); } catch (e) {}
       }
@@ -192,6 +193,7 @@
 
       $('pDict').onclick = () => {
         let ok = 0, left = 0;
+        const dict = readDict();
         lyrics.forEach(l => {
           if (l.pron || !HEB.test(l.hebrew || '')) return;
           const w = hWords(l.hebrew);
